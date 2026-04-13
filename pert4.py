@@ -1,8 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
 
-# DATA KERUSAKAN & GEJALA
-# Struktur: "Nama Kerusakan": ["gejala1", "gejala2", ...]
 database_kerusakan = {
     "RAM Rusak": ["blue_screen", "sering_restart", "gagal_booting", "bunyi_beep"],
     "Overheat (Prosesor)": ["mati_mendadak", "kipas_berisik", "lambat", "panas_berlebih"],
@@ -13,7 +11,6 @@ database_kerusakan = {
     "Infeksi Virus/Malware": ["lambat", "file_hilang", "iklan_muncul", "program_crash"]
 }
 
-# SOLUSI UNTUK SETIAP KERUSAKAN
 solusi_kerusakan = {
     "RAM Rusak": "Lepas dan bersihkan pin RAM dengan penghapus karet. Coba pasang di slot berbeda.",
     "Overheat (Prosesor)": "Bersihkan debu pada heatsink dan kipas. Ganti thermal paste prosesor.",
@@ -24,7 +21,6 @@ solusi_kerusakan = {
     "Infeksi Virus/Malware": "Jalankan full scan antivirus. Gunakan Malwarebytes untuk deep scan."
 }
 
-# DAFTAR SEMUA GEJALA UNTUK PERTANYAAN
 semua_gejala = [
     ("blue_screen",          "Apakah sering muncul Blue Screen of Death (BSOD)?"),
     ("sering_restart",       "Apakah komputer/laptop sering restart sendiri?"),
@@ -52,16 +48,10 @@ class AplikasiPakar:
         self.root.title("Sistem Pakar Diagnosa Kerusakan Komputer")
         self.gejala_terpilih = []
         self.index_pertanyaan = 0
-
-        # Label Pertanyaan
         self.label_tanya = tk.Label(root, text="Selamat Datang di Sistem Pakar\nDiagnosa Kerusakan Komputer", font=("Arial", 12), wraplength=350, justify="center")
         self.label_tanya.pack(pady=20)
-
-        # Tombol Mulai
         self.btn_mulai = tk.Button(root, text="Mulai Diagnosa", command=self.mulai_tanya)
         self.btn_mulai.pack(pady=10)
-
-        # Frame Tombol Jawaban (Disembunyikan di awal)
         self.frame_jawaban = tk.Frame(root)
         self.btn_ya = tk.Button(self.frame_jawaban, text="YA", width=10, command=lambda: self.jawab('y'))
         self.btn_tidak = tk.Button(self.frame_jawaban, text="TIDAK", width=10, command=lambda: self.jawab('t'))
@@ -71,7 +61,7 @@ class AplikasiPakar:
     def mulai_tanya(self):
         self.gejala_terpilih = []
         self.index_pertanyaan = 0
-        self.btn_mulai.pack_forget()  # Sembunyikan tombol mulai
+        self.btn_mulai.pack_forget()
         self.frame_jawaban.pack(pady=20)
         self.tampilkan_pertanyaan()
 
@@ -93,7 +83,6 @@ class AplikasiPakar:
     def proses_hasil(self):
         hasil = []
         for kerusakan, syarat in database_kerusakan.items():
-            # Cek apakah gejala_terpilih mengandung semua syarat kerusakan
             if all(s in self.gejala_terpilih for s in syarat):
                 hasil.append(kerusakan)
 
@@ -107,12 +96,10 @@ class AplikasiPakar:
 
         messagebox.showinfo("Hasil Diagnosa", f"Berdasarkan gejala Anda:\n\n{pesan}")
 
-        # Reset ke awal
         self.frame_jawaban.pack_forget()
         self.btn_mulai.pack(pady=10)
         self.label_tanya.config(text="Diagnosa Selesai. Ingin mengulang?")
 
-# Menjalankan Aplikasi
 if __name__ == "__main__":
     root = tk.Tk()
     root.geometry("400x250")
